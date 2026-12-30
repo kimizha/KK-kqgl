@@ -51,7 +51,7 @@
         if (this.action === 'insert') {
           const input = Array.isArray(this.payload) ? this.payload : [this.payload];
           const saved = input.map(item => {
-            const result = JSON.parse(window.KKLocal.save(this.table, JSON.stringify(item)));
+            const normalized = Object.assign({}, item);\n            if (this.table === 'treatment_records' && normalized.treatment != null) { normalized.treatment_content = normalized.treatment; delete normalized.treatment; }\n            const result = JSON.parse(window.KKLocal.save(this.table, JSON.stringify(normalized)));
             if (!result.ok) throw new Error(result.error || '保存失败');
             return rows(this.table).find(row => Number(row.id) === Number(result.id));
           });
