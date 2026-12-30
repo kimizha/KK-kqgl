@@ -9,6 +9,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
       - uses: actions/checkout@v4
         with:
           ref: main
